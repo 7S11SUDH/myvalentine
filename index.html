@@ -120,13 +120,6 @@
             z-index: 2;
         }
 
-        .messages-grid {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 25px;
-            margin-bottom: 40px;
-        }
-
         .message-bubble {
             background: rgba(88, 50, 115, 0.6);
             padding: 20px 25px;
@@ -145,7 +138,6 @@
             animation: float 6s ease-in-out infinite;
         }
 
-        /* Random wobble/tilt for each bubble */
         .message-bubble:nth-child(1) { 
             transform: rotate(-2deg); 
             animation-delay: 0s;
@@ -166,26 +158,6 @@
             transform: rotate(-1.5deg); 
             animation-delay: 2s;
         }
-        .message-bubble:nth-child(6) { 
-            transform: rotate(1.5deg); 
-            animation-delay: 2.5s;
-        }
-        .message-bubble:nth-child(7) { 
-            transform: rotate(-2deg); 
-            animation-delay: 3s;
-        }
-        .message-bubble:nth-child(8) { 
-            transform: rotate(1deg); 
-            animation-delay: 3.5s;
-        }
-        .message-bubble:nth-child(9) { 
-            transform: rotate(-1deg); 
-            animation-delay: 4s;
-        }
-        .message-bubble:nth-child(10) { 
-            transform: rotate(2deg); 
-            animation-delay: 4.5s;
-        }
 
         @keyframes float {
             0%, 100% {
@@ -205,189 +177,118 @@
                 inset 0 1px 0 rgba(255, 255, 255, 0.2);
         }
 
-        /* Row 1 */
-        .row-1 {
+        .top-row {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
             gap: 30px;
-            margin-bottom: 30px;
+            margin-bottom: 60px;
         }
 
-        /* Row 2 */
-        .row-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
-            gap: 30px;
-            margin-bottom: 30px;
-        }
-
-        /* Row 3 with heart */
-        .row-3 {
-            display: grid;
-            grid-template-columns: 1fr 1fr 2fr 1fr 1fr;
-            gap: 30px;
-            margin-bottom: 30px;
-            position: relative;
-            align-items: center;
-        }
-
-        .heart-container {
-            grid-column: 3;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-            z-index: 10;
-        }
-
-        .heart {
-            position: relative;
-            width: 280px;
-            height: 280px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .heart::before,
-        .heart::after {
-            content: "";
-            position: absolute;
-            width: 140px;
-            height: 224px;
-            background: linear-gradient(135deg, #6b3d7a 0%, #4a2859 100%);
-            border-radius: 140px 140px 0 0;
-            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.4);
-        }
-
-        .heart::before {
-            left: 70px;
-            transform: rotate(-45deg);
-            transform-origin: 0 100%;
-        }
-
-        .heart::after {
-            left: 0;
-            transform: rotate(45deg);
-            transform-origin: 100% 100%;
-        }
-
-        .heart-content {
-            position: absolute;
-            z-index: 1;
+        .main-message {
+            background: rgba(88, 50, 115, 0.8);
+            padding: 60px 50px;
+            border-radius: 30px;
             text-align: center;
-            padding: 20px;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 200px;
+            font-size: 42px;
+            font-weight: 900;
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 
+                0 15px 40px rgba(0, 0, 0, 0.4),
+                0 20px 70px rgba(255, 105, 180, 0.3),
+                inset 0 2px 0 rgba(255, 255, 255, 0.15);
+            margin-bottom: 80px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            line-height: 1.4;
         }
 
-        .heart-emoji {
-            font-size: 24px;
-            margin-bottom: 8px;
-        }
-
-        .heart-title {
-            font-size: 28px;
-            font-weight: bold;
-            margin-bottom: 5px;
-            line-height: 1.2;
-        }
-
-        .heart-subtitle {
-            font-size: 12px;
-            opacity: 0.9;
-            font-style: italic;
-        }
-
-        /* Row 4 */
-        .row-4 {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 30px;
-            margin-bottom: 30px;
-        }
-
-        /* Row 5 */
-        .row-5 {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 30px;
-            margin-bottom: 30px;
-        }
-
-        .message-text {
+        .facts-section {
             background: rgba(30, 15, 50, 0.85);
-            padding: 40px 50px;
-            border-radius: 20px;
-            text-align: center;
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 20px;
-            line-height: 2;
+            padding: 50px;
+            border-radius: 25px;
             border: 1px solid rgba(255, 255, 255, 0.15);
             backdrop-filter: blur(10px);
             box-shadow: 
                 0 10px 30px rgba(0, 0, 0, 0.3),
                 0 15px 50px rgba(139, 69, 189, 0.2);
-            font-style: italic;
-            font-weight: 400;
-            letter-spacing: 0.5px;
             max-width: 1200px;
             margin: 0 auto;
         }
 
+        .facts-title {
+            font-size: 32px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #ff69b4;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .fact-item {
+            background: rgba(88, 50, 115, 0.4);
+            padding: 25px 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ff69b4;
+            transition: all 0.3s ease;
+        }
+
+        .fact-item:hover {
+            background: rgba(88, 50, 115, 0.6);
+            transform: translateX(10px);
+            border-left-color: #ff1493;
+        }
+
+        .fact-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #ffb6c1;
+        }
+
+        .fact-description {
+            font-size: 16px;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
         @media (max-width: 1200px) {
-            .row-1, .row-2, .row-3, .row-4, .row-5 {
+            .top-row {
                 grid-template-columns: repeat(3, 1fr);
-            }
-            
-            .heart-container {
-                grid-column: 2;
             }
         }
 
         @media (max-width: 768px) {
-            .row-1, .row-2, .row-3, .row-4, .row-5 {
+            .top-row {
                 grid-template-columns: 1fr;
                 gap: 20px;
             }
-            
-            .heart-container {
-                grid-column: 1;
+
+            .main-message {
+                font-size: 28px;
+                padding: 40px 30px;
             }
 
-            .heart {
-                width: 220px;
-                height: 220px;
+            .facts-section {
+                padding: 30px 20px;
             }
 
-            .heart::before,
-            .heart::after {
-                width: 110px;
-                height: 176px;
-                border-radius: 110px 110px 0 0;
+            .facts-title {
+                font-size: 24px;
             }
 
-            .heart::before {
-                left: 55px;
-            }
-
-            .heart-title {
-                font-size: 22px;
-            }
-
-            .message-text {
-                padding: 30px;
-                font-size: 18px;
+            .fact-item {
+                padding: 20px;
             }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <!-- Row 1 -->
-        <div class="row-1">
+        <!-- Top 5 Messages -->
+        <div class="top-row">
             <div class="message-bubble" style="--rotation: -2deg;">i love you</div>
             <div class="message-bubble" style="--rotation: 1deg;">i love your smile</div>
             <div class="message-bubble" style="--rotation: -1deg;">i love your laugh</div>
@@ -395,73 +296,58 @@
             <div class="message-bubble" style="--rotation: -1.5deg;">i love your fits</div>
         </div>
 
-        <!-- Row 2 -->
-        <div class="row-2">
-            <div class="message-bubble" style="--rotation: 1.5deg;">i love your lashes</div>
-            <div class="message-bubble" style="--rotation: -2deg;">i love the sparkle in your eyes</div>
-            <div class="message-bubble" style="--rotation: 1deg;">The Beatles to my A$AP</div>
-            <div class="message-bubble" style="--rotation: -1.5deg;">i love when your happy</div>
-            <div class="message-bubble" style="--rotation: 2deg;">i love that ur kind</div>
+        <!-- Main Survey Message -->
+        <div class="main-message">
+            VALENTINE SURVEY<br>
+            L'ORÉAL COMPETITION<br>
+            CHECK OUT THE LINK IN BIO
         </div>
 
-        <!-- Row 3 with Heart -->
-        <div class="row-3">
-            <div class="message-bubble" style="--rotation: 2deg;">my favourite person</div>
-            <div class="message-bubble" style="--rotation: -1.5deg;">my best friend</div>
+        <!-- L'Oréal Brandstorm Facts Section -->
+        <div class="facts-section">
+            <div class="facts-title">About L'Oréal Brandstorm Competition</div>
             
-            <div class="heart-container">
-                <div class="heart">
-                    <div class="heart-content">
-                        <div class="heart-emoji">💕</div>
-                        <div class="heart-title">Happy Valentine<br>DAY 1</div>
-                        <div class="heart-subtitle">for my sweetie</div>
-                    </div>
+            <div class="fact-item">
+                <div class="fact-title">🌍 World's Largest Business Competition</div>
+                <div class="fact-description">
+                    L'Oréal Brandstorm is the world's #1 business competition for students, running for over 30 years with participants from 70+ countries.
                 </div>
             </div>
-            
-            <div class="message-bubble" style="--rotation: 1.5deg;">the mediterranean rice to my chicken</div>
-            <div class="message-bubble" style="--rotation: -2deg;">my sweetie and my peetie</div>
-        </div>
 
-        <!-- Row 4 -->
-        <div class="row-4">
-            <div class="message-bubble" style="--rotation: -1deg;">i love my snorlax</div>
-            <div class="message-bubble" style="--rotation: 2deg;">you are beautiful and a sight for sore eyes</div>
-            <div class="message-bubble" style="--rotation: -1.5deg;">you. are. DELICIOUS. NOMNOMNOM</div>
-            <div class="message-bubble" style="--rotation: 1deg;">makeout to save a life (MINE)</div>
-            <div class="message-bubble" style="--rotation: -2deg;">Need a place to sit? FACE</div>
-        </div>
+            <div class="fact-item">
+                <div class="fact-title">💡 Innovation Challenge</div>
+                <div class="fact-description">
+                    Teams of 3 students create innovative marketing strategies and business solutions for real L'Oréal brands, tackling current beauty industry challenges.
+                </div>
+            </div>
 
-        <!-- Row 5 - ORIGINAL BOTTOM ROW -->
-        <div class="row-5">
-            <div class="message-bubble" style="--rotation: 1.5deg;">Need a place to shit? FACE</div>
-            <div class="message-bubble" style="--rotation: -1deg;">you are LENG PENG TING</div>
-            <div class="message-bubble" style="--rotation: 2deg;">Need a place to throw ice? FACE</div>
-            <div class="message-bubble" style="--rotation: -1.5deg;">911 her waist is missing and she doesnt believe it</div>
-            <div class="message-bubble" style="--rotation: 1deg;">YOU GOT ME HEAD OVER HEELS FOR U 24/7</div>
-        </div>
+            <div class="fact-item">
+                <div class="fact-title">🏆 Career Opportunity</div>
+                <div class="fact-description">
+                    Winners receive internship opportunities at L'Oréal, mentorship from industry leaders, and a chance to see their ideas implemented globally.
+                </div>
+            </div>
 
-        <!-- Row 6 - NEW MESSAGES -->
-        <div class="row-5">
-            <div class="message-bubble" style="--rotation: -2deg;">I will always be here for you</div>
-            <div class="message-bubble" style="--rotation: 1.5deg;">Its only us from here and on</div>
-            <div class="message-bubble" style="--rotation: -1deg;">I think of you when i poop shower sleep eat (the big 4)</div>
-            <div class="message-bubble" style="--rotation: 2deg;">I will do anything in my power for you always</div>
-            <div class="message-bubble" style="--rotation: -1.5deg;">If the world is shitty turn around and come hug me</div>
-        </div>
+            <div class="fact-item">
+                <div class="fact-title">🎯 Competition Format</div>
+                <div class="fact-description">
+                    The competition includes multiple rounds: national finals, semi-finals, and a grand finale at L'Oréal headquarters in Paris, where teams pitch to top executives.
+                </div>
+            </div>
 
-        <!-- Row 7 - LAST MESSAGE -->
-        <div class="row-5">
-            <div></div>
-            <div></div>
-            <div class="message-bubble" style="--rotation: 1deg;">YOUR HUGS TOP 1 FEELING EVER</div>
-            <div></div>
-            <div></div>
-        </div>
+            <div class="fact-item">
+                <div class="fact-title">🚀 Skills Developed</div>
+                <div class="fact-description">
+                    Participants gain hands-on experience in strategic marketing, digital innovation, sustainability, brand management, and presentation skills valued by top employers worldwide.
+                </div>
+            </div>
 
-        <!-- Bottom Message -->
-        <div class="message-text">
-            Happy Valentines I know its early but I wanted to make this week special because im unable to make the day special, i hope your first valval be your most memorable one. TO EVERY SINGLE VALENTINE COMING UP NEXT you always gon be my girl &lt;3
+            <div class="fact-item">
+                <div class="fact-title">🌟 Past Success Stories</div>
+                <div class="fact-description">
+                    Many Brandstorm alumni have gone on to leadership positions at L'Oréal and other Fortune 500 companies, with the competition serving as a launchpad for their careers.
+                </div>
+            </div>
         </div>
     </div>
 </body>
